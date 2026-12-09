@@ -117,6 +117,7 @@ scripts/          genpages.js (.pages.yml üretir), prep.py (fotoğraf küçült
                   + form-docx.js (Word'ler). Metni JSON'da değiştir, ikisini de çalıştır.
 favicon-*.png, apple-touch-icon.png   Sekme logosu
 README.md         Ebru için kullanım kılavuzu (Türkçe, adım adım)
+KURTARMA.md       Cihaz arızasında ne yapılır: hesaplar, kurtarma kodları, yedekleme (şifre içermez)
 CLAUDE.md         Bu dosya
 .nojekyll         GitHub Pages için teknik dosya
 ```
