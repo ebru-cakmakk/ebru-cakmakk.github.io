@@ -57,7 +57,7 @@ dijital video sanatı; Asya ve zen estetiği.
 **Açık:** `images/ebru.jpg` hem Hakkımda'da hem ana sayfa "Kısaca"da → yüz ön planda. Ana sayfadan kaldırma
 ya da yüzü göstermeyen bir kareyle değiştirme önerildi; Ebru 27 Kasım'da "resimlere dokunma" dedi, şimdilik kalıyor.
 
-*Son güncelleme: 27 Kasım 2026.*
+*Son güncelleme: 9 Aralık 2026.*
 
 ---
 
@@ -262,6 +262,13 @@ yazı tipiyle tarayıcıda çizildi — Fraunces bu ortamdan indirilemiyor
 
 **Addan sonraki süs noktası kaldırıldı** (eskiden `.dot` span'i vardı). Geri
 isterse marka ve açılış başlığına geri eklenir.
+
+**Arama motoru (SEO) — 28 Kasım 2026.** `index.html` `<head>`: başlık "Ebru Çakmak (ebbylumi) — Fotoğraf ve Video",
+açıklama, canonical, og/twitter önizleme (hero.jpg), JSON-LD Person (ad Ebru Çakmak, alternateName ebbylumi, Instagram+TikTok);
+`robots.txt` ve `sitemap.xml` kökte. **Çelişki:** yukarıda sekme başlığı yalnız "ebbylumi" olarak kararlaştırılmıştı; bu
+`<title>` oraya "Ebru Çakmak" ekliyor (arama için), ama JS `document.title = SITE.name` ile sayfa açılınca yine ebbylumi'ye
+dönüyor, yani sekmede ebbylumi görünür, Google ilk başlığı okur. Ebru istemezse başlık/açıklama/Person verisinden
+"Ebru Çakmak"ı çıkar. Şehir bilerek yazılmadı (Ebru istemedi). Search Console doğrulaması (İHS DNS'e TXT) Ebru'da bekliyor.
 
 **Giriş başlığının üstündeki "Fotoğraf ve Video" satırı kaldırıldı** (27 Kasım, Ebru istedi). `hero.eyebrow`
 hem HTML'den hem `text.json`'dan silindi, `.pages.yml` yeniden üretildi. Sekme başlığı da yalnız
