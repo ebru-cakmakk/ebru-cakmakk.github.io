@@ -23,7 +23,7 @@ Hakkımda'dan, "Doğal ışıkla, kalabalıktan uzak mekânlarda… az ekipmanla
 **İsim:** **ebbylumi** — eser adı (27 Kasım 2026'da Ebru'yla uzun konuşularak kesinleşti; 26 Kasım'daki
 "Ebru Çakmak" kararının yerini aldı). Site başlığı, marka, giriş başlığı, altbilgi ve sekme başlığı ebbylumi;
 **hep küçük harf, tek kelime** (bell hooks örneği: dikkat kişiye değil işe gitsin). Altbilgide büyük harfe
-dönmesin diye `.footName{text-transform:none}` var.
+dönmez (artık hiçbir yerde büyük harfe çevirme yok).
 Gerçek ad **Ebru Çakmak** yalnız Hakkımda'nın ilk cümlesinde ("ebbylumi, işlerime verdiğim ad; ben Ebru Çakmak.")
 ve **sorumluluk taşıyan** yerlerde: model formu selamı ("Merhaba Ebru"), Modelliğe Hazırlık PDF kapağı, izin formu,
 sözleşme, başvurular. İlke: **eser serbest bırakılır, sorumluluk bırakılmaz.** "Z. Ebru" (iki ad yan yana) yalnız
@@ -54,10 +54,9 @@ birlikte; multidisipliner çalışmaya hevesli.
 yavaş (slow cinema) estetik; sıradan hayat; sinematik fotoğraf; doğa; konsept fotoğraf; moda;
 dijital video sanatı; Asya ve zen estetiği.
 
-**Açık:** `images/ebru.jpg` hem Hakkımda'da hem ana sayfa "Kısaca"da → yüz ön planda. Ana sayfadan kaldırma
-ya da yüzü göstermeyen bir kareyle değiştirme önerildi; Ebru 27 Kasım'da "resimlere dokunma" dedi, şimdilik kalıyor.
+**Açık:** `images/ebru.jpg` artık yalnız Hakkımda'da; 24 Aralık tasarımıyla ana sayfadan kalktı.
 
-*Son güncelleme: 9 Aralık 2026.*
+*Son güncelleme: 24 Aralık 2026.*
 
 ---
 
@@ -87,9 +86,9 @@ doldurulduğunda düğmesi kendiliğinden görünür.
 ```
 index.html        Tasarım + çalışma mantığı. Ebru buna dokunmuyor.
 data/             TÜM içerik, JSON olarak. index.html bunları fetch ile okur.
-  site.json         Ad, e-posta, sosyal medya, aboutPhoto, heroVideo, theme{auto,base,strength}
-  series.json       [{tr, en, hue?, photos:[{src, feat, size}]}] — fotoğraflar serinin altında.
-                    size: kucuk|orta|buyuk|tam (sadece ana sayfa seçkisi). Kodda CATS/PHOTOS
+  site.json         Ad, e-posta, sosyal medya, aboutPhoto, heroVideo, pairPhoto1/2 (slogan üstündeki ten + taş), modelsPhoto
+  series.json       [{tr, en, photos:[{src, feat, size}]}] — fotoğraflar serinin altında.
+                    size: normal|tam (yalnız ana sayfa seçkisi; tam = tek başına satır). Kodda CATS/PHOTOS
                     buradan türetilir (id = s0, s1…). photos.json/categories.json kaldırıldı.
   videos.json       [{url, tr, en}] — YouTube/Vimeo adresi, sayfaya gömülü; boşsa "Showreel hazırlanıyor"
   posts.json        [{date, cover, tr, en, exTr, exEn, bodyTr, bodyEn}] — tarih ISO
@@ -98,8 +97,7 @@ data/             TÜM içerik, JSON olarak. index.html bunları fetch ile okur.
                     Gövde düz
                     metin, boş satır = yeni paragraf. Tek başına duran
                     "images/09.jpg" satırı oraya fotoğraf koyar, "| alt yazı"
-                    ekiyle alt yazılı. cover boşsa liste ve okuyucu küçülmez,
-                    küçük resim sütunu hiç çizilmez.
+                    ekiyle alt yazılı.
   pages.json        Menü: [{id, tr, en, show, titleTr/En, introTr/En, bodyTr/En}] — sıra =
                     menü sırası; yerleşik olmayan id → #page-ozel şablonunda yeni sayfa
   text.json         Sitedeki her yazı (menü adları artık burada değil): {grup: {anahtar: {tr, en}}}
@@ -135,16 +133,16 @@ yoksa alan boş görünür.
 Tek `index.html` dosyası, hash yönlendirmesiyle ayrı sayfalar gibi çalışıyor:
 
 ```
-#home          Seçki (feat:true olan kareler), kısa tanıtım, son iki yazı
-#fotograflar   Seri başlıkları altında polaroid kolaj (kaydırdıkça açılır) ya da Izgara (kare, sıkı)
-#video         Showreel (henüz boş — VIDEOS listesi dolunca kartlara dönüşür)
-#gunluk        Günlük yazıları
+#home          Açılış fotoğrafı/videosu, ten + taş ve slogan, seçki (feat:true), kısa tanıtım, son iki yazı
+#fotograflar   Seri düğmeleri (tek tek açılır) + hizalı, kırpmasız satırlar
+#video         Videolar (şu an PASTA; liste boşsa "Showreel hazırlanıyor")
+#gunluk        Günlük yazıları; her yazının adresi var: #gunluk/hareket-et-ve-azal (postSlug)
 #modeller      Nasıl çalışıyor + güven listesi + başvuru formu
 #hakkimda      Biyografi
 #iletisim      E-posta ve sosyal medya
 ```
 
-**Seriler:** Etheral Space · Yan Yana · Doğa (eski Peyzaj kareleri Doğa'da)
+**Seriler:** Ebrar · Yan Yana · Doğa (eski Peyzaj kareleri Doğa'da)
 
 **Model formu** e-posta taslağı üretir (mailto + kopyala). **Bilerek sade:** Ad · İletişim · Telefon
 (isteğe bağlı) · Şehir · Deneyim · Fikir. Önce ~45 soruluk, altı bölümlü uzun bir form yapıldı
@@ -192,27 +190,22 @@ gösterdiği için betik Word'ün kendi biçimine (MS Gothic ☐ + benzersiz w:i
 (her bilgisayarda var). Çalıştırma: `python3 scripts/form-pdf.py` (weasyprint + pikepdf gerekir, `pip install
 --break-system-packages weasyprint`), `node scripts/form-docx.js` (docx paketi).
 
-**Dikkat:** `.vid` sınıfı Video sayfası kartlarına ait; giriş videosu `.playing` kullanır.
+**Dikkat:** `.vid` sınıfı Video sayfası kartlarına ait; giriş videosu `#heroVid.on` kullanır.
 
 ---
 
 ## Tasarım kararları (ve neden)
 
-**Palet:** Koyu yeşil ailesi (temel ton 140). Ebru'nun verdiği colorhunt
-paletinden: `#18230F` `#27391C` `#255F38` `#1F7D53`. Krem metin (`#F1EEE3`).
-
-**Fotoğrafa göre renk uyumu.** Site, gösterdiği fotoğraflardan rengin *tonunu*
-alıp kendine uyarlar; koyuluk ve doygunluk sabit tutulur, böylece okunabilirlik
-hiç bozulmaz. `site.json` içindeki `theme.strength` (0–1) etkinin şiddetini ayarlar, şu an `0.6`.
-
-> Not: Ebru'nun fotoğraflarının hâkim tonu aslında **sarı-yeşil** (otlar), sevdiği
-> koyu orman yeşili değil. `strength: 1` yapılırsa site zeytin yeşiline kayar.
-> `0.6` değeri bu yüzden seçildi — kimliği korurken seriler arası fark hissettiriyor.
-
-**Modeller sayfasının rengi sabit petrol yeşili** (`themeForPage`, hue 168, `exact:true`
-→ fotoğraflardan karıştırılmaz). Önce tüm fotoğrafların ortalaması alınıyordu, hue 100'e
-(sarı-yeşil) kayıp fazla açık duruyordu; Ebru Hakkımda'daki daha soğuk tona yakın,
-"çok minik petrol" istedi. Daha mavi/yeşil için hue'yu oynat (160–180).
+**"Sessiz" tasarım dili — 24 Aralık 2026.** Ebru eski tasarım dilinden (koyu yeşil, polaroid kolaj, Fraunces)
+emin değildi; taslak üzerinden birlikte seçildi ve "kalıcı" dedi. İlkeler:
+- **Nötr zemin:** açık `#f3f3f1` / yazı `#1b1c1a` (varsayılan), karanlık `#161715` / `#ecece8`. Yeşil ya da krem değil.
+  Renk yalnız fotoğraflardan gelir; vurgu rengi YOK (seçili olanın altı çizilir).
+- **Tek yazı tipi:** Hanken Grotesk 400/500. Boylar 40 / 28 / 19 / 17 / 15. Büyük harfli aralıklı etiket, numara, kutu,
+  gölge, gren, eğim, kaydırma animasyonu yok.
+- **Bol boşluk, ortak sol/sağ kenar.** Kareler dağınık durmasın: Ebru farklı genişlikte ve bir sağa bir sola yaslanan
+  kareleri "dağınık kolaj" diye reddetti.
+- Fotoğrafa göre renk uyumu, polaroid destesi, Kolaj/Izgara düğmesi ve Modeller'in petrol yeşili **kaldırıldı; geri getirme.**
+  Eski tasarım git geçmişinde: commit `57ebce9`.
 
 **Büyütme ekranında renk YOK.** Önce fotoğrafın etrafında renkli bir çerçeve
 vardı, Ebru rahatsız edici buldu ve kaldırıldı. Şimdi nötr koyu zemin, sadece
@@ -226,38 +219,15 @@ azaltma veya veri tasarrufu açıksa sadece fotoğraf. Yeni video: sessiz, H.264
 30 fps, CRF 27, +faststart; 1920 ve 1280 genişlikte iki sürüm. Kaynak 100 fps
 Sony klibi (C0017) 172 MB'tı — ham video asla depoya konmaz (100 MB dosya sınırı).
 
-**Galeri polaroid destesi** (`layoutPols`). Önce CSS sütunları vardı (tırtıklı
-diye elendi), sonra hizalı satırlar; Ebru bir dergi sayfasından esinlenip
-polaroid kolajı istedi. Her seri kapalı bir deste olarak durur ve **kaydırmaya bağlı** olarak dağılır
-(`scrub`, rAF döngüsü). Tetiklenip biten bir CSS geçişi DEĞİL: her karenin
-blok ilerleyişi içinde kendi aralığı var, konum ve açı kaydırma
-oranından hesaplanıp inline transform olarak yazılıyor; geri kaydırınca geri
-toplanıyorlar. Önce kaydırmada tetiklenen geçiş, sonra imleçle açılan deste
-denendi — ikisini de beğenmedi, "kaydırma hareketiyle beraber" olmasını
-istedi. Değerler `el.p` içinde sayı olarak durur. Döngü yalnız
-`#fotograflar` etkinken çalışır (`startScrub`).
-Konum/açı dosya adından türetilir (`jit`), yani her açılışta aynı. Sütun
-sayısı 1/2/3. Oran JPEG/PNG başlığından Range isteğiyle okunur (`learnRatio`),
-fotoğraf yüklenince EXIF döndürmesine karşı düzeltilir (`onShotLoad`);
-polaroid görünümü için 0.78–1.34 arasına sıkıştırılır, yani kutuda hafif
-kırpma olur — büyütme ekranında kare tam ve kırpılmamış açılır.
-Hareket azaltma açıksa desteler baştan açık gelir.
-Büyütme ekranı **yalnız tıklanan serinin** karelerini gezer (`SETS['c:<seriId>']`;
-önce tüm seriler tek dizideydi, Ebru hata olarak bildirdi). Açılma aralığı
-sonradan kısaltıldı (blok başı ekranın %92'sine gelince başlar, kare başına 0,45 aralık).
-**Kolaj/Izgara düğmesi** (`.viewtog`, `setView`, seçim localStorage'da): Izgara
-ana sayfa seçkisi gibi sıkı **kare** kutular (`object-fit:cover`, 4/3/2 sütun, 5–6px aralık);
-önce kırpmasız + şeritli (contain) idi, Ebru şeritleri istemedi; `#catWrap.flat` sınıfı CSS ile
-polaroid konumlarını ezer. Kolaja dönünce `layoutPols()` çağrılır.
-Fotoğraflar her zaman görünür: kareler desteden çıkarken solgundan netliğe
-geçen bir "develop" efekti vardı, Ebru deste topluyken boş sanılacağı için
-kaldırttı. Geri eklenecekse `scrub()` içinde img opacity/filter satırları.
-Sayfa gizliyken genişlik 0 olduğu için `route()` içinde `#fotograflar`'a
-geçişte `layoutPols` yeniden çağrılır — bu olmazsa düzen kurulmaz.
+**Fotoğraf satırları** (`splitRows` + `layoutRows`). Panel sırası korunur, kareler kırpılmaz, her satır sayfayı baştan
+sona doldurur. Oran JPEG/PNG başlığından okunur (`learnRatio`), yüklenince düzeltilir (`onShotLoad`). Hedef oran toplamı
+masaüstünde 2,9 (yatay+yatay ya da dikey+dikey+yatay), telefonda 1,45 (yatay tek, dikey ikişer). Tek kalan kare başa gelir
+ve tam genişlik olur. `size:"tam"` ana sayfada kareyi tek başına satıra koyar. Sayfa gizliyken genişlik 0 olduğu için
+`route()` içinde `layoutRows` yeniden çağrılır. Büyütme ekranı **yalnız açık serinin** karelerini gezer.
 
 **Sekme logosu:** krem zeminde koyu Fraunces Z (16/32/48 px PNG +
 apple-touch-icon 180). Önce koyu zeminli, genel bir serifle çizilmiş hâli
-yapıldı, Ebru beğenmedi; altı seçenek sunuldu, bunu seçti. Harf sitenin kendi
+yapıldı, Ebru beğenmedi; altı seçenek sunuldu, bunu seçti. Harf sitenin o zamanki
 yazı tipiyle tarayıcıda çizildi — Fraunces bu ortamdan indirilemiyor
 (fonts.googleapis.com engelli), gerekirse yine tarayıcıda üretilmeli.
 
@@ -281,12 +251,7 @@ sadece kategori başlıkları var.
 **Fotoğraf eklemek iki alana indirildi:** seri + `{src}`. Ana sayfadaki seçkiye
 girecekse ayrıca `feat:true` ve `size`. Bu sadeleştirme bilinçli.
 
-**Ana sayfa seçkisi telefonda** iki eşit sütun ve kare kutu (760px altı);
-farklı oranlar satırları tırtıklı gösteriyordu. Satır içi `aspect-ratio`'yu
-ezmek için `!important` şart. Tek sayıda kare varsa sonuncusu tam genişlik.
-
-**Ebru'nun fotoğrafı** `images/ebru.jpg` — hem Hakkımda hem ana sayfadaki
-"Kısaca" bölümünde (`SITE.aboutPhoto`, panelden değiştirilebilir).
+**Ebru'nun fotoğrafı** `images/ebru.jpg` — yalnız Hakkımda'da (`SITE.aboutPhoto`, panelden değiştirilebilir).
 
 **Pages CMS paneli.** `app.pagescms.org` üzerinden, ücretsiz ve barındırmasız.
 `.pages.yml` form alanlarını Türkçe etiketlerle tanımlar. WordPress değerlendirildi
@@ -340,10 +305,8 @@ ver. Kendi başına yapabileceği şeyleri söyle — amacı siteyi kendi yönet
       bir olduğuna inanıyor, yeni metinlerde "insan/doğa" karşıtlığı kurma.) Önerilen ama siteye **yazılmamış**: "çok yönlülük"
       vurgulayan ikinci satır, Hakkımda cümlesi, deneme bölümü adı (öneri: Kenar Notları / Margin Notes;
       `pages.json`'da menü adı olarak değişir). Ebru onayı bekliyor.
-- [ ] **Küçük ayarlar** — giriş videosunun belirme süresi (şu an 1,8 sn), polaroid açılma hızı
-      (Ebru "geç/erken" derse `scrub()` içindeki aralık), günlükteki iki yazının gerçek tarihleri.
-- [ ] **Showreel** — video bölümü boş. Vimeo veya YouTube bağlantısı gelince
-      `data/videos.json` doldurulacak.
+- [ ] **Küçük ayarlar** — giriş videosunun belirme süresi (şu an 1,8 sn), günlükteki iki yazının gerçek tarihleri.
+- [ ] **Showreel** — henüz yok; Video sayfasında PASTA var. Showreel gelince panelden **Videolar**'a eklenir.
 - [x] ~~Sosyal medya~~ — **ebbylumi** (eb-bi-lu-mi: ebby + lumi "ışık"; içinde Japonca umi
       "deniz"). Asyalı sanatçı adı kalıbı, kompakt, noktasız. Elenenler: sumi/akari gibi bilinen
       kelimeler (dolu, saçma varyantlara açılıyor), "by"+e… (bitişikte "bye" okunuyor),

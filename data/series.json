@@ -4,34 +4,17 @@
     "en": "Ebrar",
     "photos": [
       {
-        "src": "images/_dsc3761.jpg",
-        "feat": false,
-        "size": "kucuk"
-      },
-      {
         "src": "images/05.jpg",
-        "feat": true,
-        "size": "tam"
-      },
-      {
-        "src": "images/06.jpg",
-        "feat": false,
-        "size": "kucuk"
-      },
-      {
-        "src": "images/_dsc3718-2.jpg",
-        "feat": false,
-        "size": "kucuk"
+        "feat": false
       },
       {
         "src": "images/01.jpg",
-        "feat": true,
-        "size": "buyuk"
+        "feat": false
       },
       {
         "src": "images/02.jpg",
         "feat": true,
-        "size": "kucuk"
+        "size": "normal"
       },
       {
         "src": "images/_dsc3843.jpg",
@@ -42,11 +25,28 @@
         "feat": false
       },
       {
-        "src": "images/_dsc3781.jpg",
+        "src": "images/06.jpg",
+        "feat": true,
+        "size": "normal"
+      },
+      {
+        "src": "images/_dsc3718-2.jpg",
+        "feat": false
+      },
+      {
+        "src": "images/_dsc3761.jpg",
+        "feat": false
+      },
+      {
+        "src": "images/_dsc3830.jpg",
         "feat": false
       },
       {
         "src": "images/_dsc3772-1.jpg",
+        "feat": false
+      },
+      {
+        "src": "images/_dsc3781.jpg",
         "feat": false
       },
       {
@@ -60,10 +60,6 @@
       {
         "src": "images/_dsc3804.jpg",
         "feat": false
-      },
-      {
-        "src": "images/_dsc3830.jpg",
-        "feat": false
       }
     ]
   },
@@ -73,18 +69,15 @@
     "photos": [
       {
         "src": "images/13.jpg",
-        "feat": false,
-        "size": "kucuk"
+        "feat": false
       },
       {
         "src": "images/10.jpg",
-        "feat": false,
-        "size": "kucuk"
+        "feat": false
       },
       {
         "src": "images/12.jpg",
-        "feat": false,
-        "size": "kucuk"
+        "feat": false
       }
     ]
   },
@@ -93,39 +86,33 @@
     "en": "Nature",
     "photos": [
       {
-        "src": "images/03.jpg",
-        "feat": true,
-        "size": "kucuk"
-      },
-      {
-        "src": "images/04.jpg",
-        "feat": true,
-        "size": "kucuk"
-      },
-      {
-        "src": "images/07.jpg",
-        "feat": true,
-        "size": "kucuk"
-      },
-      {
         "src": "images/08.jpg",
-        "feat": false,
-        "size": "kucuk"
-      },
-      {
-        "src": "images/_dsc4318.jpg",
-        "feat": false,
-        "size": "kucuk"
-      },
-      {
-        "src": "images/_dsc4395.jpg",
-        "feat": false,
+        "feat": true,
         "size": "tam"
       },
       {
+        "src": "images/07.jpg",
+        "feat": false
+      },
+      {
+        "src": "images/03.jpg",
+        "feat": false
+      },
+      {
+        "src": "images/04.jpg",
+        "feat": false
+      },
+      {
+        "src": "images/_dsc4318.jpg",
+        "feat": false
+      },
+      {
+        "src": "images/_dsc4395.jpg",
+        "feat": false
+      },
+      {
         "src": "images/_dsc4399.jpg",
-        "feat": false,
-        "size": "kucuk"
+        "feat": false
       }
     ]
   }

@@ -12,7 +12,7 @@ GitHub Pages üzerinde **ücretsiz** yayınlanıyor.
 ```
 index.html        Tasarım ve çalışma mantığı. Buna dokunman gerekmiyor.
 data/             TÜM İÇERİK burada, altı dosya hâlinde:
-  site.json         Adın, e-posta, sosyal medya, renk ayarı
+  site.json         Adın, e-posta, sosyal medya, sabit fotoğraflar
   categories.json   Fotoğraf kategorileri
   photos.json       Fotoğraf listesi
   videos.json       Video listesi
@@ -48,7 +48,7 @@ Panel açılır. Ücretsiz, kurulum gerektirmiyor.
 | **Kategoriler** | Yeni seri aç, adını değiştir |
 | **Günlük yazıları** | Yazı yaz, düzenle |
 | **Videolar** | Vimeo/YouTube bağlantısı ekle |
-| **Site ayarları** | Ad, e-posta, sosyal medya, renk uyumu |
+| **Site ayarları** | Ad, e-posta, sosyal medya, ana sayfa ve Modeller fotoğrafları |
 | **Site yazıları** | Menüden form etiketlerine kadar her cümle |
 
 Her değişiklikte **Save** diyorsun; site birkaç dakika içinde kendiliğinden güncelleniyor.
@@ -59,13 +59,13 @@ Her değişiklikte **Save** diyorsun; site birkaç dakika içinde kendiliğinden
 bırak → kategorisini seç → **Save**.
 
 Ana sayfadaki seçkiye de girsin istiyorsan *"Ana sayfadaki seçkide göster"* kutusunu
-işaretle ve genişlik/oran seç.
+işaretle ve yerini seç.
 
 > **Yüklemeden önce küçült:** uzun kenar 2200 piksel, JPEG, 400 KB altı.
 > Ücretsiz araç: [squoosh.app](https://squoosh.app). Büyük dosyalar siteyi yavaşlatır.
 
-> **Düzen ipucu:** ana sayfada *Geniş (8)* ile *Küçük (4)* yan yana tam oturur,
-> *Orta (6)* + *Orta (6)* de öyle. *Tam sayfa (12)* tek başına bütün satırı kaplar.
+> **Düzen ipucu:** *Yanındaki kareyle aynı satırda* seçilen kareleri site kendisi yan yana dizer.
+> *Tek başına, tam genişlikte* seçilen kare bütün satırı kaplar.
 
 ### Yeni kategori açmak
 
@@ -115,24 +115,13 @@ Daha rahat bir editör için: depo sayfasındayken klavyeden **nokta (.)** tuşu
 
 ---
 
-## 3. Renk uyumu
+## 3. Renk
 
-Site, gösterdiği fotoğraflardan rengin **tonunu** alıp kendine uyarlar. Koyuluk ve
-doygunluk sabit kalır, yani yazılar her zaman okunur ve tasarım bozulmaz.
+Sitenin zemini nötr: açık ya da karanlık. Renk yalnızca fotoğraflardan gelir, ayrıca bir ayarı yok.
+Ziyaretçi sağ üstteki yarım daireyle açık/karanlık arasında geçer; seçimi tarayıcısında hatırlanır.
 
-- **Ana sayfa** açılış fotoğrafının tonunu alır
-- **Fotoğraflar sayfasında** kategoriler arasında kaydırdıkça palet yumuşakça değişir
-
-Bir fotoğrafı büyüttüğünde renk uyumu devreye girmez: orada sadece fotoğraf görünür,
-nötr koyu bir zeminde.
-
-Ayarı panelde **Site ayarları → Renk uyumu** altında:
-
-| Şiddet | sonuç |
-|---|---|
-| `0` | hiç değişmez, site hep ana tonunda kalır |
-| `0.6` | belirgin değişir ama kendi renk ailenden çıkmaz |
-| `1` | tamamen fotoğrafın tonuna geçer |
+Panelde **Site ayarları** altından değiştirebileceğin sabit fotoğraflar: sloganın üstündeki ikili
+(ten ve taş), Modeller sayfasındaki kare ve Hakkımda fotoğrafı.
 
 ---
 
@@ -190,7 +179,7 @@ Panelde **Menü ve sayfalar** bölümü sitenin üstündeki menüyü yönetir.
 
 Panelde **Fotoğraf serileri** bölümünde her seri bir başlık. Başlığı aç, **Bu serinin fotoğrafları** listesine fotoğraf ekle. Yeni seri için listeye yeni bir öğe ekle ve adını yaz. Fotoğraflar artık başka seriye karışmaz.
 
-Bir fotoğrafın ana sayfada da görünmesini istersen "Ana sayfadaki seçkide de göster" kutusunu işaretle ve boyutunu seç.
+Bir fotoğrafın ana sayfada da görünmesini istersen "Ana sayfadaki seçkide de göster" kutusunu işaretle ve yerini seç.
 
 ## Videolar
 
@@ -210,21 +199,11 @@ iPhone'dan HEIC dosyası gelirse tarayıcı açamayabilir. Telefonda **Ayarlar �
 
 ## Fotoğraflar sayfası nasıl çalışıyor
 
-Her seri kapalı bir polaroid destesi olarak duruyor. Sayfayı kaydırdıkça kareler
-desteden birer birer ayrılıp etrafa yayılıyor.
-Hareket kaydırmaya bağlı: ne kadar kaydırırsan o kadar açılıyorlar, geri
-kaydırınca geri toplanıyorlar. Bir polaroide dokununca fotoğraf tam ve
-kırpılmamış hâliyle açılıyor; büyütme ekranında yalnızca o serinin
-fotoğrafları arasında gezebilirsin.
+Üstteki düğmelerle seriler tek tek açılır. Kareler düz satırlarda, kırpılmadan durur; her satır
+sayfayı baştan sona doldurur. Bir fotoğrafa dokununca büyür, orada yalnızca o serinin fotoğrafları gezilir.
 
-Sayfanın üstündeki **Kolaj / Izgara** düğmesiyle görünümü değiştirebilirsin.
-Izgara, tüm kareleri kırpmadan düz bir sıra hâlinde gösterir. Ziyaretçinin
-seçimi o tarayıcıda hatırlanır.
-
-Senin yapman gereken bir şey yok: panelden fotoğraf eklediğinde yerini, açısını
-ve boyutunu site kendi hesaplıyor. Açılar rastgele görünse de sabittir, sayfayı
-her açışta aynı durur.
-
+Satırları site kendi kurar ama **sıra senin elinde**: paneldeki fotoğraf sırası neyse sayfada da o.
+İki yatay kare ya da iki dikey ve bir yatay kare arka arkaya gelirse satırlar en dengeli görünür.
 
 ## Model başvuru formu ve Modelliğe Hazırlık rehberi
 

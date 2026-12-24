@@ -32,14 +32,12 @@ content:
             label: "Ana sayfadaki seçkide de göster"
             type: boolean
           - name: size
-            label: "Ana sayfadaki boyutu (sadece seçkideyse)"
+            label: "Ana sayfadaki yeri (sadece seçkideyse)"
             type: select
             options:
               values:
-                - { name: "kucuk", label: "Küçük, dikey" }
-                - { name: "orta", label: "Orta, yatay" }
-                - { name: "buyuk", label: "Büyük, yatay" }
-                - { name: "tam", label: "Tam genişlik, sinema bandı" }
+                - { name: "normal", label: "Yanındaki kareyle aynı satırda" }
+                - { name: "tam", label: "Tek başına, tam genişlikte" }
 
   - name: pages
     label: "Menü ve sayfalar"
@@ -101,7 +99,6 @@ content:
     format: json
     fields:
       - { name: name, label: "Adın (menüde ve açılışta görünür)", type: string, required: true }
-      - { name: project, label: "Devam eden serinin adı", type: string }
       - { name: email, label: "E-posta", type: string, required: true }
       - { name: instagram, label: "Instagram adresi (boşsa düğme görünmez)", type: string }
       - { name: tiktok, label: "TikTok adresi (boşsa düğme görünmez)", type: string }
@@ -149,16 +146,29 @@ content:
         options:
           path: files
           extensions: [docx]
+      - name: pairPhoto1
+        label: "Ana sayfa · slogan üstündeki sol fotoğraf (ten)"
+        type: image
+        options:
+          path: images
+          extensions: [jpg, jpeg, png, webp]
+          categories: [image]
+      - name: pairPhoto2
+        label: "Ana sayfa · slogan üstündeki sağ fotoğraf (taş)"
+        type: image
+        options:
+          path: images
+          extensions: [jpg, jpeg, png, webp]
+          categories: [image]
+      - name: modelsPhoto
+        label: "Modeller sayfasındaki fotoğraf (boşsa görünmez)"
+        type: image
+        options:
+          path: images
+          extensions: [jpg, jpeg, png, webp]
+          categories: [image]
       - { name: heroVideo, label: "Giriş videosu (boşsa sadece fotoğraf)", type: string }
       - { name: heroVideoSmall, label: "Giriş videosu — telefon için küçük hâli", type: string }
-      - name: theme
-        label: "Renk uyumu"
-        type: object
-        fields:
-          - { name: auto, label: "Fotoğraflara göre renk uyumu açık", type: boolean }
-          - { name: base, label: "Ana ton (0 kırmızı · 30 turuncu · 60 sarı · 140 yeşil · 240 mavi)", type: number }
-          - { name: strength, label: "Şiddet (0 hiç · 0.6 önerilen · 1 tamamen)", type: number }
-
   - name: text
     label: "Site yazıları"
     type: file
@@ -181,36 +191,12 @@ content:
             fields:
               - { name: tr, label: "Türkçe", type: string }
               - { name: en, label: "İngilizce", type: string }
-          - name: scroll
-            label: "Kaydırma yazısı"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: string }
-              - { name: en, label: "İngilizce", type: string }
       - name: home
         label: "Ana sayfa"
         type: object
         fields:
-          - name: selLabel
-            label: "Seçki üst etiketi"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: string }
-              - { name: en, label: "İngilizce", type: string }
-          - name: selTitle
-            label: "Seçki başlığı"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: string }
-              - { name: en, label: "İngilizce", type: string }
           - name: seeAll
             label: "“Tüm fotoğrafları gör” bağlantısı"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: string }
-              - { name: en, label: "İngilizce", type: string }
-          - name: aboutLabel
-            label: "Tanıtım üst etiketi"
             type: object
             fields:
               - { name: tr, label: "Türkçe", type: string }
@@ -227,12 +213,6 @@ content:
             fields:
               - { name: tr, label: "Türkçe", type: string }
               - { name: en, label: "İngilizce", type: string }
-          - name: journalLabel
-            label: "Günlük üst etiketi"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: string }
-              - { name: en, label: "İngilizce", type: string }
           - name: journalLink
             label: "“Tüm yazılar” bağlantısı"
             type: object
@@ -243,32 +223,8 @@ content:
         label: "Fotoğraflar sayfası"
         type: object
         fields:
-          - name: label
-            label: "Üst etiket"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: string }
-              - { name: en, label: "İngilizce", type: string }
           - name: title
             label: "Sayfa başlığı"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: string }
-              - { name: en, label: "İngilizce", type: string }
-          - name: lede
-            label: "Giriş yazısı"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: text }
-              - { name: en, label: "İngilizce", type: text }
-          - name: viewCollage
-            label: "Kolaj düğmesi"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: string }
-              - { name: en, label: "İngilizce", type: string }
-          - name: viewGrid
-            label: "Izgara düğmesi"
             type: object
             fields:
               - { name: tr, label: "Türkçe", type: string }
@@ -277,12 +233,6 @@ content:
         label: "Video sayfası"
         type: object
         fields:
-          - name: label
-            label: "Üst etiket"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: string }
-              - { name: en, label: "İngilizce", type: string }
           - name: title
             label: "Sayfa başlığı"
             type: object
@@ -299,12 +249,6 @@ content:
         label: "Modeller İçin sayfası"
         type: object
         fields:
-          - name: label
-            label: "Üst etiket"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: string }
-              - { name: en, label: "İngilizce", type: string }
           - name: title
             label: "Sayfa başlığı"
             type: object
@@ -317,6 +261,12 @@ content:
             fields:
               - { name: tr, label: "Türkçe", type: text }
               - { name: en, label: "İngilizce", type: text }
+          - name: apply
+            label: "“Başvur” bağlantısı"
+            type: object
+            fields:
+              - { name: tr, label: "Türkçe", type: string }
+              - { name: en, label: "İngilizce", type: string }
           - name: c1h
             label: "Kart 1 — başlık"
             type: object
@@ -353,6 +303,12 @@ content:
             fields:
               - { name: tr, label: "Türkçe", type: text }
               - { name: en, label: "İngilizce", type: text }
+          - name: infoH
+            label: "Güven listesi — başlık"
+            type: object
+            fields:
+              - { name: tr, label: "Türkçe", type: string }
+              - { name: en, label: "İngilizce", type: string }
           - name: l1
             label: "Güven listesi 1"
             type: object
@@ -413,12 +369,6 @@ content:
             fields:
               - { name: tr, label: "Türkçe", type: text }
               - { name: en, label: "İngilizce", type: text }
-          - name: guideLabel
-            label: "Rehber kartı — üst etiket"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: string }
-              - { name: en, label: "İngilizce", type: string }
           - name: guideH
             label: "Rehber kartı — başlık"
             type: object
@@ -433,12 +383,6 @@ content:
               - { name: en, label: "İngilizce", type: text }
           - name: guideBtn
             label: "Rehber kartı — düğme"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: string }
-              - { name: en, label: "İngilizce", type: string }
-          - name: formLabel
-            label: "Detaylı form kartı — üst etiket"
             type: object
             fields:
               - { name: tr, label: "Türkçe", type: string }
@@ -578,12 +522,6 @@ content:
         type: object
         fields:
           - name: label
-            label: "Üst etiket"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: string }
-              - { name: en, label: "İngilizce", type: string }
-          - name: title
             label: "Sayfa başlığı"
             type: object
             fields:
@@ -600,12 +538,6 @@ content:
         type: object
         fields:
           - name: label
-            label: "Üst etiket"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: string }
-              - { name: en, label: "İngilizce", type: string }
-          - name: title
             label: "Sayfa başlığı"
             type: object
             fields:
@@ -663,12 +595,6 @@ content:
         label: "İletişim sayfası"
         type: object
         fields:
-          - name: label
-            label: "Üst etiket"
-            type: object
-            fields:
-              - { name: tr, label: "Türkçe", type: string }
-              - { name: en, label: "İngilizce", type: string }
           - name: title
             label: "Sayfa başlığı"
             type: object
@@ -695,8 +621,8 @@ content:
         label: "Düğme yazıları"
         type: object
         fields:
-          - name: close
-            label: "Kapat"
+          - name: read
+            label: "“Oku” bağlantısı"
             type: object
             fields:
               - { name: tr, label: "Türkçe", type: string }

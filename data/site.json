@@ -5,16 +5,14 @@
   "tiktok": "https://www.tiktok.com/@ebbylumi",
   "heroVideo": "video/hero.mp4",
   "heroVideoSmall": "video/hero-720.mp4",
-  "theme": {
-    "auto": true,
-    "base": 140,
-    "strength": 0.6
-  },
   "aboutPhoto": "images/ebru.jpg",
   "guideTr": "files/Modellige-Hazirlik.pdf",
   "guideEn": "files/Preparing-to-Model.pdf",
   "formPdfTr": "files/Detayli-Basvuru-Formu.pdf",
   "formDocTr": "files/Detayli-Basvuru-Formu.docx",
   "formPdfEn": "files/Detailed-Application-Form.pdf",
-  "formDocEn": "files/Detailed-Application-Form.docx"
+  "formDocEn": "files/Detailed-Application-Form.docx",
+  "pairPhoto1": "images/13.jpg",
+  "pairPhoto2": "images/_dsc4318.jpg",
+  "modelsPhoto": "images/10.jpg"
 }

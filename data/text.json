@@ -7,28 +7,12 @@
     "location": {
       "tr": "Türkiye, Ankara",
       "en": "Türkiye, Ankara"
-    },
-    "scroll": {
-      "tr": "Kaydır",
-      "en": "Scroll"
     }
   },
   "home": {
-    "selLabel": {
-      "tr": "Seçki",
-      "en": "Selected"
-    },
-    "selTitle": {
-      "tr": "Birkaç kare",
-      "en": "A few frames"
-    },
     "seeAll": {
       "tr": "Tüm fotoğrafları gör",
       "en": "See all photographs"
-    },
-    "aboutLabel": {
-      "tr": "Kısaca",
-      "en": "In short"
     },
     "aboutP": {
       "tr": "Fotoğraf ve video üzerine çalışan bir öğrenciyim. Doğayla çalışmak beni besliyor, ama kendimi bir türe kapatmıyorum. Moda, müzik, belgesel ya da bir arkadaşın fikri: iyi bir hikâye varsa oradayım.",
@@ -38,42 +22,18 @@
       "tr": "Hakkımda",
       "en": "About me"
     },
-    "journalLabel": {
-      "tr": "Günlükten",
-      "en": "From the journal"
-    },
     "journalLink": {
       "tr": "Tüm yazılar",
       "en": "All posts"
     }
   },
   "photos": {
-    "label": {
-      "tr": "Arşiv",
-      "en": "Archive"
-    },
     "title": {
       "tr": "Fotoğraflar",
       "en": "Photographs"
-    },
-    "lede": {
-      "tr": "Kategorilere ayrılmış tüm kareler. Kaydırdıkça desteler dağılır; büyütmek için bir fotoğrafa dokun. Sakin bakmak istersen Izgara'ya geç.",
-      "en": "All frames, grouped by series. The stacks spread as you scroll; tap a photograph to enlarge. Prefer a calmer look? Switch to Grid."
-    },
-    "viewCollage": {
-      "tr": "Kolaj",
-      "en": "Collage"
-    },
-    "viewGrid": {
-      "tr": "Izgara",
-      "en": "Grid"
     }
   },
   "film": {
-    "label": {
-      "tr": "Hareketli Görüntü",
-      "en": "Moving Image"
-    },
     "title": {
       "tr": "Video",
       "en": "Film"
@@ -84,10 +44,6 @@
     }
   },
   "models": {
-    "label": {
-      "tr": "Modeller İçin",
-      "en": "For Models"
-    },
     "title": {
       "tr": "Birlikte çalışalım",
       "en": "Let’s work together"
@@ -95,6 +51,10 @@
     "lede": {
       "tr": "Deneyimli olman gerekmiyor. İlk kez kamera karşısına geçecek olanlarla çalışmayı seviyorum — çoğu zaman en dürüst kareler oradan çıkıyor. Aşağıda nasıl çalıştığımı olduğu gibi anlattım.",
       "en": "You don’t need experience. I like working with people facing a camera for the first time — the most honest frames often come from there. Below is exactly how I work."
+    },
+    "apply": {
+      "tr": "Başvur",
+      "en": "Apply"
     },
     "c1h": {
       "tr": "Ne çekiyoruz",
@@ -119,6 +79,10 @@
     "c3p": {
       "tr": "Şu aşamada çoğu çekim karşılıklı portfolyo çalışması (TFP): sen kareleri kendi portfolyonda kullanıyorsun, ben de kendi arşivimde. Ticari işler için ayrı konuşuyoruz.",
       "en": "At this stage most shoots are portfolio exchanges (TFP): you use the images for your own book, I use them in mine. Commercial work is discussed separately."
+    },
+    "infoH": {
+      "tr": "Bilmen gerekenler",
+      "en": "Good to know"
     },
     "l1": {
       "tr": "Yanında istediğin bir kişiyi getirebilirsin.",
@@ -160,10 +124,6 @@
       "tr": "Hâlâ öğrenciyim ve bu seriyi kurarken öğrenmeye devam ediyorum. Yani beraber çalışırsak, deneyen ve soran biriyle çalışıyor olacaksın. Karşılığında sana zamanımı, sabrımı ve işin her adımında şeffaflığı veriyorum.",
       "en": "I’m still a student, and I’m still learning while building this series. So if we work together, you’re working with someone who experiments and asks questions. In return you get my time, my patience and transparency at every step."
     },
-    "guideLabel": {
-      "tr": "Rehber",
-      "en": "Guide"
-    },
     "guideH": {
       "tr": "Modelliğe Hazırlık",
       "en": "Preparing to Model"
@@ -175,10 +135,6 @@
     "guideBtn": {
       "tr": "PDF’i indir",
       "en": "Download PDF"
-    },
-    "formLabel": {
-      "tr": "Detaylı başvuru",
-      "en": "Detailed application"
     },
     "formH": {
       "tr": "Detaylı Başvuru Formu",
@@ -272,10 +228,6 @@
       "tr": "Günlük",
       "en": "Journal"
     },
-    "title": {
-      "tr": "Yazılar",
-      "en": "Writings"
-    },
     "lede": {
       "tr": "Zihnimden dökülen dağınık notlara, zamana direnen anılara ve üzerine uzun uzun düşündüğüm meselelere hoş geldiniz.",
       "en": "Welcome to scattered notes from my mind, memories resisting time, and matters I have pondered at length."
@@ -285,10 +237,6 @@
     "label": {
       "tr": "Hakkımda",
       "en": "About"
-    },
-    "title": {
-      "tr": "Kısaca",
-      "en": "In short"
     },
     "p1": {
       "tr": "ebbylumi, işlerime verdiğim ad; ben Ebru Çakmak. Fotoğraf ve video üzerine çalışan bir öğrenciyim. İşlerimi üretiyor, sonra serbest bırakıyorum.",
@@ -324,10 +272,6 @@
     }
   },
   "contact": {
-    "label": {
-      "tr": "İletişim",
-      "en": "Contact"
-    },
     "title": {
       "tr": "Konuşalım",
       "en": "Let’s talk"
@@ -344,9 +288,9 @@
     }
   },
   "ui": {
-    "close": {
-      "tr": "Kapat",
-      "en": "Close"
+    "read": {
+      "tr": "Oku",
+      "en": "Read"
     },
     "copy": {
       "tr": "Metni Kopyala",

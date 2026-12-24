@@ -28,6 +28,7 @@ const L = {
   'film.h':'Video yokken başlık','film.p':'Video yokken açıklama',
 
   'models.label':'Üst etiket','models.title':'Sayfa başlığı','models.lede':'Giriş yazısı',
+  'models.apply':'“Başvur” bağlantısı','models.infoH':'Güven listesi — başlık',
   'models.c1h':'Kart 1 — başlık','models.c1p':'Kart 1 — metin',
   'models.c2h':'Kart 2 — başlık','models.c2p':'Kart 2 — metin',
   'models.c3h':'Kart 3 — başlık','models.c3p':'Kart 3 — metin',
@@ -44,9 +45,9 @@ const L = {
   'form.idea':'Fikir alanı etiketi','form.submit':'Gönder düğmesi',
   'form.outH':'Sonuç başlığı','form.outP':'Sonuç açıklaması',
 
-  'journal.label':'Üst etiket','journal.title':'Sayfa başlığı','journal.lede':'Giriş yazısı',
+  'journal.label':'Sayfa başlığı','journal.title':'Sayfa başlığı','journal.lede':'Giriş yazısı',
 
-  'about.label':'Üst etiket','about.title':'Sayfa başlığı',
+  'about.label':'Sayfa başlığı','about.title':'Sayfa başlığı',
   'about.p1':'Birinci paragraf','about.p2':'İkinci paragraf',
   'about.k1':'Bilgi 1 — etiket','about.v1':'Bilgi 1 — değer',
   'about.k2':'Bilgi 2 — etiket','about.v2':'Bilgi 2 — değer',
@@ -54,7 +55,7 @@ const L = {
 
   'contact.label':'Üst etiket','contact.title':'Sayfa başlığı','contact.lede':'Giriş yazısı',
   'footer.rights':'Alt bilgi yazısı',
-  'ui.close':'Kapat','ui.copy':'Kopyala','ui.copied':'Kopyalandı'
+  'ui.read':'“Oku” bağlantısı','ui.copy':'Kopyala','ui.copied':'Kopyalandı'
 };
 
 const q = s => '"' + String(s).replace(/"/g, '\\"') + '"';
@@ -115,14 +116,12 @@ content:
             label: "Ana sayfadaki seçkide de göster"
             type: boolean
           - name: size
-            label: "Ana sayfadaki boyutu (sadece seçkideyse)"
+            label: "Ana sayfadaki yeri (sadece seçkideyse)"
             type: select
             options:
               values:
-                - { name: "kucuk", label: "Küçük, dikey" }
-                - { name: "orta", label: "Orta, yatay" }
-                - { name: "buyuk", label: "Büyük, yatay" }
-                - { name: "tam", label: "Tam genişlik, sinema bandı" }
+                - { name: "normal", label: "Yanındaki kareyle aynı satırda" }
+                - { name: "tam", label: "Tek başına, tam genişlikte" }
 
   - name: pages
     label: "Menü ve sayfalar"
@@ -184,7 +183,6 @@ content:
     format: json
     fields:
       - { name: name, label: "Adın (menüde ve açılışta görünür)", type: string, required: true }
-      - { name: project, label: "Devam eden serinin adı", type: string }
       - { name: email, label: "E-posta", type: string, required: true }
       - { name: instagram, label: "Instagram adresi (boşsa düğme görünmez)", type: string }
       - { name: tiktok, label: "TikTok adresi (boşsa düğme görünmez)", type: string }
@@ -232,16 +230,29 @@ content:
         options:
           path: files
           extensions: [docx]
+      - name: pairPhoto1
+        label: "Ana sayfa · slogan üstündeki sol fotoğraf (ten)"
+        type: image
+        options:
+          path: images
+          extensions: [jpg, jpeg, png, webp]
+          categories: [image]
+      - name: pairPhoto2
+        label: "Ana sayfa · slogan üstündeki sağ fotoğraf (taş)"
+        type: image
+        options:
+          path: images
+          extensions: [jpg, jpeg, png, webp]
+          categories: [image]
+      - name: modelsPhoto
+        label: "Modeller sayfasındaki fotoğraf (boşsa görünmez)"
+        type: image
+        options:
+          path: images
+          extensions: [jpg, jpeg, png, webp]
+          categories: [image]
       - { name: heroVideo, label: "Giriş videosu (boşsa sadece fotoğraf)", type: string }
       - { name: heroVideoSmall, label: "Giriş videosu — telefon için küçük hâli", type: string }
-      - name: theme
-        label: "Renk uyumu"
-        type: object
-        fields:
-          - { name: auto, label: "Fotoğraflara göre renk uyumu açık", type: boolean }
-          - { name: base, label: "Ana ton (0 kırmızı · 30 turuncu · 60 sarı · 140 yeşil · 240 mavi)", type: number }
-          - { name: strength, label: "Şiddet (0 hiç · 0.6 önerilen · 1 tamamen)", type: number }
-
   - name: text
     label: "Site yazıları"
     type: file
