@@ -74,9 +74,10 @@
   .hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;opacity:0;transition:opacity 1.8s ease}
   .hero-bg video.on{opacity:1}
   .pair{padding-top:var(--big)}
-  .pair-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--gap)}
+  .pair-in{margin-bottom:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--gap)}
   .pair img{aspect-ratio:3/2;height:auto}
-  .slogan{margin-top:32px;font-size:clamp(24px,2.6vw,34px);line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+  .slogan{color:var(--soft)}
+  @media(min-width:760px){.slogan{margin-left:calc(50% + var(--gap)/2)}}
   .home-sel{padding-top:var(--big)}
   .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:72px clamp(24px,8vw,120px)}
   .duo .posts{gap:36px}

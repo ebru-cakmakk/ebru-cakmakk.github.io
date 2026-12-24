@@ -204,6 +204,7 @@ emin değildi; taslak üzerinden birlikte seçildi ve "kalıcı" dedi. İlkeler:
   gölge, gren, eğim, kaydırma animasyonu yok.
 - **Bol boşluk, ortak sol/sağ kenar.** Kareler dağınık durmasın: Ebru farklı genişlikte ve bir sağa bir sola yaslanan
   kareleri "dağınık kolaj" diye reddetti.
+- **Slogan alçak sesli:** gövde boyunda (17px), gri, taş karesinin altında alt yazı gibi. Büyük hâli Ebru'nun gözünü tırmaladı.
 - Fotoğrafa göre renk uyumu, polaroid destesi, Kolaj/Izgara düğmesi ve Modeller'in petrol yeşili **kaldırıldı; geri getirme.**
   Eski tasarım git geçmişinde: commit `57ebce9`.
 
